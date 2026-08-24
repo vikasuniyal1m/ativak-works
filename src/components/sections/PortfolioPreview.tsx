@@ -14,7 +14,7 @@ export function PortfolioPreview({ limit }: { limit?: number }) {
         <SectionHeading
           eyebrow="Portfolio"
           title="Selected product work"
-          description="Flutter apps, Shopify stores, Webflow/React sites, and WordPress builds — browse case studies for approach and outcomes."
+          description="Mobile apps, live websites, and QA/testing work — filters make each type easy to spot."
         />
         {limit ? (
           <Button href="/portfolio" variant="secondary">

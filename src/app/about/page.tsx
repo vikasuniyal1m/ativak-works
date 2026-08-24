@@ -10,7 +10,6 @@ import { Reveal } from "@/components/ui/Reveal";
 import { PageHero } from "@/components/ui/PageHero";
 import { Process } from "@/components/sections/Process";
 import { WhyUs } from "@/components/sections/WhyUs";
-import { TeamSection } from "@/components/sections/TeamSection";
 import { Industries } from "@/components/sections/Industries";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { ContactSection } from "@/components/sections/ContactSection";
@@ -53,7 +52,7 @@ export default function AboutPage() {
               <Button href="/contact" size="lg">
                 {siteConfig.ctaPrimary}
               </Button>
-              <Button href="#our-team" variant="secondary" size="lg">
+              <Button href="/team" variant="secondary" size="lg">
                 Meet the team
               </Button>
             </div>
@@ -128,7 +127,6 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <TeamSection />
 
       <Section>
         <div className="grid items-center gap-8 lg:grid-cols-2">
@@ -155,7 +153,7 @@ export default function AboutPage() {
                 "Discovery before heavy build",
                 "Transparent scope & quotations",
                 "Flutter, React, Shopify, WordPress & Webflow",
-                "AI integrations & platform migrations",
+                "QA automation before every store release",
                 "Growth support when you’re ready to scale",
               ].map((item) => (
                 <li

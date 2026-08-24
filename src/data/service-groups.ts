@@ -12,7 +12,6 @@ export const serviceGroups: ServiceGroup[] = [
     description: "Flutter, Android, iOS, and store deployment.",
     slugs: [
       "flutter-app-development",
-      "mobile-app-development",
       "android-app-development",
       "ios-app-development",
       "app-store-deployment",
@@ -21,10 +20,9 @@ export const serviceGroups: ServiceGroup[] = [
   },
   {
     title: "Web & Commerce",
-    description: "React, WordPress, Elementor, Shopify, Webflow, migrations.",
+    description: "React, WordPress, Elementor, Shopify, Webflow, and migrations.",
     slugs: [
       "react-development",
-      "web-development",
       "wordpress-development",
       "elementor-development",
       "shopify-development",
@@ -35,7 +33,7 @@ export const serviceGroups: ServiceGroup[] = [
   },
   {
     title: "Product Systems",
-    description: "PRD, UI/UX, AI, APIs, Firebase, and Laravel backends.",
+    description: "PRD, UI/UX, AI, APIs, Firebase, Laravel, and QA automation.",
     slugs: [
       "product-discovery-prd",
       "ui-ux-design",
@@ -43,6 +41,7 @@ export const serviceGroups: ServiceGroup[] = [
       "api-integration",
       "firebase-development",
       "laravel-backend",
+      "qa-automation-testing",
     ],
   },
   {

@@ -3,6 +3,7 @@ export const mainNav = [
   { label: "Portfolio", href: "/portfolio" },
   { label: "Process", href: "/process" },
   { label: "About", href: "/about" },
+  { label: "Team", href: "/team" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ] as const;
@@ -13,6 +14,7 @@ export const footerNav = [
   { label: "Process", href: "/process" },
   { label: "Portfolio", href: "/portfolio" },
   { label: "About", href: "/about" },
+  { label: "Team", href: "/team" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
   { label: "Privacy Policy", href: "/privacy" },

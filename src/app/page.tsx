@@ -6,6 +6,7 @@ import { Welcome } from "@/components/sections/Welcome";
 import { ServicesGrid } from "@/components/sections/ServicesGrid";
 import { Specialties } from "@/components/sections/Specialties";
 import { WhyUs } from "@/components/sections/WhyUs";
+import { TeamSection } from "@/components/sections/TeamSection";
 import { TechStack } from "@/components/sections/TechStack";
 import { Process } from "@/components/sections/Process";
 import { PortfolioPreview } from "@/components/sections/PortfolioPreview";
@@ -15,7 +16,6 @@ import { FaqSection } from "@/components/sections/FaqSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { FinalCta } from "@/components/sections/FinalCta";
 
-/** Client-only islands — load after first paint */
 const ClientMarquee = dynamic(
   () => import("@/components/sections/ClientMarquee").then((m) => m.ClientMarquee),
   { loading: () => null },
@@ -35,6 +35,7 @@ export default function HomePage() {
       <ServicesGrid limit={6} />
       <Specialties />
       <WhyUs />
+      <TeamSection compact />
       <TechStack />
       <Process />
       <PortfolioPreview limit={3} />

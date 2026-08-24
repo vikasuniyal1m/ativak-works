@@ -337,6 +337,22 @@ export const serviceDetails: Record<string, ServiceDetails> = {
     extraParagraph:
       "Sometimes you don’t need a new website — you need the current one to load faster and convert better.",
   },
+  "qa-automation-testing": {
+    idealFor: [
+      "Apps heading to Play Store / App Store",
+      "Teams that need regression without a full in-house QA org",
+      "Flutter + web products with frequent releases",
+    ],
+    deliverables: [
+      "Test plan & critical-path cases",
+      "Automation suite (web and/or mobile)",
+      "Release QA report",
+      "Regression checklist for future sprints",
+    ],
+    process: ["Scope risk areas", "Write cases", "Automate smoke/regression", "Gate the release"],
+    extraParagraph:
+      "Automation is not a screenshot dump. We automate the flows that break revenue — auth, checkout, booking, and core dashboards — and keep a short manual pass for visual polish.",
+  },
   "app-maintenance": {
     idealFor: ["Live apps", "Solo founders", "Teams without full-time mobile eng"],
     deliverables: [

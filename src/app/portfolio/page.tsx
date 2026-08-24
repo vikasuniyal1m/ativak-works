@@ -12,7 +12,7 @@ import { ContactSection } from "@/components/sections/ContactSection";
 export const metadata = createMetadata({
   title: "Portfolio",
   description:
-    "Selected work across Flutter apps, Shopify, Webflow, React/Next.js, and WordPress — healthcare, community, commerce, and marketing sites.",
+    "Live websites we've built — travel, education, wellness, commerce, AI products, and more. Open any project to visit the real site.",
   path: "/portfolio",
 });
 
@@ -22,7 +22,7 @@ export default function PortfolioPage() {
       <PageHero
         eyebrow="Portfolio"
         title="Check out our portfolio"
-        description="Selected product work across mobile apps, commerce, and marketing websites. Sample case studies shown — swap in your live screenshots anytime."
+        description="Mobile apps, live websites, and QA/testing — each card is labelled so you can see what kind of work it is."
         crumbs={[
           { label: "Home", href: "/" },
           { label: "Portfolio" },
@@ -33,10 +33,10 @@ export default function PortfolioPage() {
 
       <ImageStrip
         images={[
-          { src: "/images/hd-healthcare.webp", label: "Flutter apps" },
-          { src: "/images/hd-ecommerce.webp", label: "Shopify" },
-          { src: "/images/hd-workspace.webp", label: "Webflow · React" },
-          { src: "/images/hd-retail.webp", label: "WordPress" },
+          { src: "/images/portfolio/mugafi.jpg", label: "Mugafi" },
+          { src: "/images/portfolio/slideit.jpg", label: "Slideit" },
+          { src: "/images/portfolio/crossbridge.jpg", label: "Crossbridge" },
+          { src: "/images/portfolio/tophills-travels.jpg", label: "Tophills Travels" },
         ]}
       />
 
@@ -49,13 +49,13 @@ export default function PortfolioPage() {
       <ImageFeature
         reverse
         eyebrow="Case studies"
-        title="Every project tells a build story"
-        description="Open any card for challenge, solution, stack, and outcomes. Swap in authorized client screenshots when ready."
-        image="/images/hd-ecommerce.webp"
+        title="Apps, websites, and QA in one place"
+        description="Open any card for challenge, solution, stack, and a direct link to the live site."
+        image="/images/portfolio/ontario-glass.jpg"
         points={[
-          "Mobile, commerce, and web platforms",
-          "Problem → solution narrative",
-          "Stack and role clarity",
+          "Mobile apps on Play Store",
+          "Live client websites",
+          "QA, TDD, and release testing",
         ]}
         ctaLabel="Start a project"
         ctaHref="/contact"

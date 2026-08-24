@@ -44,6 +44,7 @@ export const serviceSlugImages: Record<string, string> = {
   seo: "/images/hd-hero.webp",
   "website-optimization": "/images/hd-retail.webp",
   "app-maintenance": "/images/hd-phone.webp",
+  "qa-automation-testing": "/images/hd-phone.webp",
 };
 
 export const processPageImages = {

@@ -13,7 +13,7 @@ export const heroSlides = [
     description:
       "Elementor sites, Shopify stores, Webflow marketing pages, or React/Next.js — plus clean migrations when you’re changing platforms.",
     ctaLabel: "Start a website project",
-    ctaHref: "/services/web-development",
+    ctaHref: "/services/react-development",
   },
   {
     eyebrow: "From PRD to launch",

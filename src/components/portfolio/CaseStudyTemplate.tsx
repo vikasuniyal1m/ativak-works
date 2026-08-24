@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { Project } from "@/data/portfolio";
+import { getProjectKind, kindLabel, type Project } from "@/data/portfolio";
 import { siteConfig } from "@/data/site";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
@@ -12,7 +12,7 @@ export function CaseStudyTemplate({ project }: { project: Project }) {
   return (
     <>
       <PageHero
-        eyebrow="Case study"
+        eyebrow={kindLabel[getProjectKind(project)]}
         title={project.title}
         description={project.description}
         crumbs={[
@@ -68,9 +68,39 @@ export function CaseStudyTemplate({ project }: { project: Project }) {
                 </p>
                 <p className="mt-2 text-sm text-[var(--muted)]">{project.timeline}</p>
               </div>
-              <Button href="/contact" size="lg">
-                {siteConfig.ctaPrimary}
-              </Button>
+              <div className="flex flex-wrap gap-3">
+                {project.playStoreUrl || project.liveUrl.includes("play.google") ? (
+                  <Button
+                    href={project.playStoreUrl || project.liveUrl}
+                    size="lg"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Play Store
+                  </Button>
+                ) : null}
+                {project.appStoreUrl ? (
+                  <Button
+                    href={project.appStoreUrl}
+                    size="lg"
+                    variant="secondary"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    App Store
+                  </Button>
+                ) : null}
+                {project.liveUrl &&
+                !project.liveUrl.includes("play.google") &&
+                !project.liveUrl.includes("apps.apple") ? (
+                  <Button href={project.liveUrl} size="lg" target="_blank" rel="noopener noreferrer">
+                    {getProjectKind(project) === "app" ? "Open application" : "Visit live site"}
+                  </Button>
+                ) : null}
+                <Button href="/contact" size="lg" variant="secondary">
+                  {siteConfig.ctaPrimary}
+                </Button>
+              </div>
             </div>
           </Reveal>
         </div>

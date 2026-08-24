@@ -379,6 +379,22 @@ export const services: Service[] = [
     ],
     category: "support",
   },
+  {
+    slug: "qa-automation-testing",
+    title: "QA & Automation Testing",
+    shortDescription:
+      "Manual QA plus automated regression so releases stay stable on web and mobile.",
+    longDescription:
+      "We test what we ship. Nishank Sharma leads QA automation covering UI flows, API checks, and suites (Playwright / Appium / Flutter tests) so bugs are caught before Play Store, App Store, and production web releases.",
+    highlights: [
+      "Automation suites for web & mobile",
+      "Regression + smoke before every release",
+      "Play Store / App Store QA checklists",
+      "Bug reports with repro steps",
+    ],
+    featured: true,
+    category: "support",
+  },
 ];
 
 export function getServiceBySlug(slug: string): Service | undefined {

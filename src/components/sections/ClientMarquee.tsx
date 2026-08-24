@@ -12,7 +12,7 @@ export function ClientMarquee() {
       <SectionHeading
         eyebrow="Trusted by teams"
         title="Brands & products we've collaborated with"
-        description="A growing set of teams across startups and SMBs — logos update as partnerships go public."
+        description="Brands and products with live sites we've shipped — India, Canada, and international."
         align="center"
         className="mb-5"
       />

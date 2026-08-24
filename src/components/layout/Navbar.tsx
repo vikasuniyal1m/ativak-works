@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { mainNav } from "@/data/navigation";
 import { getGroupedServices } from "@/data/service-groups";
@@ -11,11 +12,17 @@ import { Container } from "@/components/ui/Container";
 import { cn } from "@/lib/cn";
 
 export function Navbar() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const groups = getGroupedServices();
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  function closeMenu() {
+    setOpen(false);
+    setMobileServicesOpen(false);
+  }
 
   function openServices() {
     if (closeTimer.current) clearTimeout(closeTimer.current);
@@ -28,6 +35,10 @@ export function Navbar() {
   }
 
   useEffect(() => {
+    closeMenu();
+  }, [pathname]);
+
+  useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
@@ -35,11 +46,19 @@ export function Navbar() {
     };
   }, [open]);
 
+  useEffect(() => {
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") closeMenu();
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[color-mix(in_srgb,var(--background)_90%,transparent)] backdrop-blur-md">
-      <Container className="flex h-[var(--header-h)] items-center justify-between gap-3 sm:gap-4">
+      <Container className="relative z-50 flex h-[var(--header-h)] items-center justify-between gap-3 sm:gap-4">
         <div className="min-w-0 shrink">
-          <BrandLogo priority onClick={() => setOpen(false)} />
+          <BrandLogo priority onClick={closeMenu} />
         </div>
 
         <nav className="hidden items-center gap-5 lg:flex xl:gap-7">
@@ -79,8 +98,8 @@ export function Navbar() {
 
         <button
           type="button"
-          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--border)] lg:hidden"
-          aria-label="Toggle menu"
+          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--border)] lg:hidden"
+          aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
         >
@@ -150,9 +169,18 @@ export function Navbar() {
         </Container>
       </div>
 
+      {open ? (
+        <button
+          type="button"
+          aria-label="Close menu"
+          className="fixed inset-0 z-40 bg-black/45 lg:hidden"
+          onClick={closeMenu}
+        />
+      ) : null}
+
       <div
         className={cn(
-          "max-h-[min(75vh,32rem)] overflow-y-auto border-t border-[var(--border)] bg-[var(--surface)] lg:hidden",
+          "relative z-50 max-h-[min(80dvh,36rem)] overflow-y-auto border-t border-[var(--border)] bg-[var(--surface)] lg:hidden",
           open ? "block" : "hidden",
         )}
       >
@@ -161,8 +189,8 @@ export function Navbar() {
             <Link
               key={item.href}
               href={item.href}
-              onClick={() => setOpen(false)}
-              className="rounded-[var(--radius-sm)] px-3 py-3 text-sm font-medium text-[var(--foreground)] hover:bg-[var(--accent-soft)]"
+              onClick={closeMenu}
+              className="rounded-[var(--radius-sm)] px-3 py-3 text-base font-medium text-[var(--foreground)] hover:bg-[var(--accent-soft)]"
             >
               {item.label}
             </Link>
@@ -170,7 +198,7 @@ export function Navbar() {
 
           <button
             type="button"
-            className="mt-2 flex items-center justify-between rounded-[var(--radius-sm)] px-3 py-3 text-left text-sm font-medium hover:bg-[var(--accent-soft)]"
+            className="mt-2 flex items-center justify-between rounded-[var(--radius-sm)] px-3 py-3 text-left text-base font-medium hover:bg-[var(--accent-soft)]"
             onClick={() => setMobileServicesOpen((v) => !v)}
             aria-expanded={mobileServicesOpen}
           >
@@ -190,8 +218,8 @@ export function Navbar() {
                       <li key={service.slug}>
                         <Link
                           href={`/services/${service.slug}`}
-                          onClick={() => setOpen(false)}
-                          className="block py-1.5 text-sm text-[var(--muted)]"
+                          onClick={closeMenu}
+                          className="block py-2 text-sm text-[var(--muted)]"
                         >
                           {service.title}
                         </Link>
@@ -203,7 +231,7 @@ export function Navbar() {
             </div>
           ) : null}
 
-          <Button href="/contact" className="mt-3 w-full" onClick={() => setOpen(false)}>
+          <Button href="/contact" className="mt-3 w-full" onClick={closeMenu}>
             {siteConfig.ctaPrimary}
           </Button>
         </Container>
